@@ -90,6 +90,24 @@
 .tour-page .header-contact { border-color: var(--white); }
 .tour-page :is(.tour-hero, .footer) .button { border-color: var(--white); }
 
+.tour-page:is(.tour-page--polar-code, .tour-page--weekend) .tour-hero { background: #111; }
+
+.tour-page:is(.tour-page--polar-code, .tour-page--weekend) .tour-hero::before {
+  background: linear-gradient(90deg, rgb(0 0 0 / 65%), rgb(0 0 0 / 42%) 38%, transparent 76%),
+    linear-gradient(0deg, rgb(0 0 0 / 60%), transparent 58%);
+}
+
+.tour-page:is(.tour-page--polar-code, .tour-page--weekend) .tour-hero .button {
+  background: var(--white);
+  color: #111;
+}
+
+@media (max-width: 800px) {
+  .tour-page:is(.tour-page--polar-code, .tour-page--weekend) .tour-hero::before {
+    background: linear-gradient(0deg, rgb(0 0 0 / 76%), rgb(0 0 0 / 54%) 36%, transparent 77%);
+  }
+}
+
 .tour-page :is(.day-label, .footer-socials a:hover) {
   color: var(--navy);
   background: var(--tour-accent);
