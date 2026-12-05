@@ -1,0 +1,185 @@
+@font-face {
+  font-family: "Factor A";
+  src: url("fonts/Factor-A-Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Factor A";
+  src: url("fonts/Factor-A-Extrabold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+.brand-page {
+  font-family: "Factor A", system-ui, sans-serif;
+  font-weight: 500;
+}
+
+.brand-page :is(h1, h2, h3, strong, .button, .header-contact) { font-weight: 800; }
+.brand-page .booking-fields :is(input, select, textarea) { font-weight: 500; }
+
+.brand-page .header-contact {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+}
+
+.brand-page .hero .kicker::before {
+  content: "";
+  display: inline-block;
+  width: .45em;
+  height: .45em;
+  margin-inline-end: .6em;
+  border-radius: 50%;
+  background: var(--blue);
+  vertical-align: .13em;
+}
+
+.brand-page .footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.brand-page .footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -1rem -3rem auto;
+  width: clamp(16rem, 38vw, 33rem);
+  aspect-ratio: 760 / 478;
+  background: var(--white);
+  mask: url("brand-tread.png") center / contain no-repeat;
+  opacity: .14;
+  pointer-events: none;
+}
+
+/* The home title keeps its brand color against every hero photo. */
+.home.brand-page .home-hero .hero-copy {
+  max-width: 34rem;
+  padding: clamp(1.15rem, 3vw, 2rem);
+  color: var(--navy);
+  background: color-mix(in srgb, var(--white) 72%, transparent);
+  border-radius: 3px;
+}
+
+.home.brand-page .home-hero .home-title { color: var(--navy); }
+.home.brand-page .home-hero .hero-copy :focus-visible { outline-color: var(--navy); }
+
+@media (max-width: 510px) {
+  .home.brand-page .home-hero .hero-copy .kicker { margin-bottom: .65rem; }
+  .home.brand-page .home-hero .hero-copy .intro { margin-top: .8rem; }
+  .home.brand-page .home-hero .hero-copy .button { margin-top: 1.15rem; }
+}
+
+/* Each tour uses one brand accent alongside navy and white. */
+.tour-page--polar-code { --tour-accent: #ff82d2; }
+.tour-page--weekend { --tour-accent: #14d778; }
+
+.tour-page .hero .kicker::before { background: var(--tour-accent); }
+
+.tour-page :is(.button, .header-contact, .booking-date, .dialog-close:hover) {
+  color: var(--white);
+  background: var(--navy);
+}
+
+.tour-page .header-contact { border-color: var(--white); }
+.tour-page :is(.tour-hero, .footer) .button { border-color: var(--white); }
+
+.tour-page :is(.day-label, .footer-socials a:hover) {
+  color: var(--navy);
+  background: var(--tour-accent);
+}
+
+.tour-page :is(.trip-strip, .date-section, .tour-extra-costs) {
+  background: color-mix(in srgb, var(--tour-accent) 18%, var(--white));
+}
+
+.tour-page :is(.trip-facts div, .tour-extra-costs) { border-color: var(--tour-accent); }
+.tour-page .tour-navigation a:hover { text-decoration-color: var(--navy); }
+.tour-page .program-days::after { background: var(--tour-accent); }
+.tour-page :is(.program-day.has-passed-marker, #program:not(.program-animated)) .day-label::before {
+  background: var(--tour-accent);
+  box-shadow: 0 0 0 2px var(--tour-accent);
+}
+
+
+.tour-route-section { border-block: 1px solid var(--line); }
+
+.tour-route-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: clamp(1.25rem, 5vw, 4rem);
+}
+
+.tour-route-facts {
+  display: grid;
+  gap: .75rem;
+  margin-block: 1rem;
+}
+
+.tour-route-facts dd { margin: .15rem 0 0; font-weight: 800; }
+.tour-route-copy .button { margin-top: 1rem; }
+
+.tour-route-map {
+  display: block;
+  width: 100%;
+  height: clamp(20rem, 37vw, 26.25rem);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+}
+
+@media (max-width: 720px) {
+  .tour-route-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+.site-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 2.4rem);
+}
+
+.site-footer-column {
+  display: grid;
+  justify-items: start;
+  gap: .65rem;
+}
+
+.site-footer-logo { display: inline-block; }
+.site-footer-logo img { width: min(100%, 12.5rem); }
+
+.site-footer-phone { font-weight: 800; text-underline-offset: .2em; }
+.site-footer .button { margin-top: .2rem; }
+.tour-page .site-footer .button { background: var(--blue); border-color: var(--blue); }
+
+.site-footer-bottom {
+  grid-column: 1 / -1;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--white) 35%, transparent);
+}
+
+.site-footer-privacy {
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid color-mix(in srgb, var(--white) 48%, transparent);
+  border-radius: .35rem;
+  padding: .6rem .85rem;
+}
+
+.site-footer-privacy summary { cursor: pointer; }
+.site-footer-privacy p { margin-top: .5rem; }
+
+@media (max-width: 960px) {
+  .site-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 540px) {
+  .site-footer-grid { grid-template-columns: minmax(0, 1fr); }
+}
