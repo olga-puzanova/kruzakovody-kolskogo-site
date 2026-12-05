@@ -20,6 +20,8 @@
 }
 
 @media (max-width: 800px) {
+  .photo-home .home-hero { padding-block-end: clamp(1.75rem, 4svh, 2.5rem); }
+
   .photo-home .home-hero::before {
     background: linear-gradient(0deg, rgb(0 0 0 / 76%), rgb(0 0 0 / 54%) 36%, transparent 77%);
   }
@@ -71,7 +73,7 @@
 
 .photo-tour-caption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: end; padding: clamp(1rem, 3vw, 1.8rem); }
 .photo-tour-caption h3 { margin-bottom: .45rem; text-wrap: wrap; }
-.photo-tour-price, .photo-tour-duration { font-weight: 800; }
+.photo-tour-price { font-weight: 800; }
 .photo-tour-arrow {
   display: grid;
   place-items: center;
@@ -191,7 +193,6 @@
   .photo-home .home-hero-image:is(.is-current, .is-entering) {
     animation: home-photo-zoom 8s linear both;
   }
-  .photo-home .hero-photos.is-paused .home-hero-image { animation-play-state: paused; }
   .photo-tour-link img { transition: transform .42s ease; }
   .photo-tour-link:is(:hover, :focus-visible) img { transform: scale(1.035); }
 }
@@ -232,7 +233,7 @@
   .photo-home .filters button { text-align: center; }
   .photo-home .photo-tours { grid-column: 1 / -1; gap: var(--home-gap); }
   .photo-home .photo-tour-link { aspect-ratio: 1.7; }
-  .photo-home .photo-tour-caption { min-height: 13.25rem; }
+  .photo-home .photo-tour-caption { min-height: 10.5rem; }
   .photo-home .photo-tour-caption > div { align-self: start; }
 
   .photo-home .family-grid {

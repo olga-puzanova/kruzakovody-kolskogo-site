@@ -73,18 +73,6 @@ nav a:hover, .header-contact:hover { text-decoration: underline; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.95rem; padding: .65rem 1.1rem; text-align: center; text-decoration: none; font-weight: 750; background: var(--blue); color: var(--white); border: 1px solid transparent; border-radius: 3px; }
 .button:hover, .header-contact:hover, .booking-date:hover { text-decoration: underline; text-underline-offset: .2em; }
 .hero .button { margin-top: 1.7rem; }
-.hero-gallery-toggle {
-  min-height: 2.95rem;
-  margin: .75rem 0 0 .6rem;
-  padding: .55rem .85rem;
-  border: 1px solid currentColor;
-  border-radius: 3px;
-  background: rgb(0 0 0 / 65%);
-  color: var(--white);
-  cursor: pointer;
-  vertical-align: middle;
-}
-.hero-gallery-toggle:hover { text-decoration: underline; }
 .photo { min-height: 13rem; display: grid; place-items: center; border: 1px solid var(--line); background: var(--white); text-align: center; padding: 1rem; }
 .photo span { display: block; }
 .photo strong { display: inline-block; margin-top: .3rem; }

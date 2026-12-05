@@ -3,7 +3,6 @@ for (const gallery of document.querySelectorAll('[data-hero-gallery]')) {
   if (photos.length < 2 || typeof photos[0].animate !== 'function') continue;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const toggle = gallery.closest('.hero')?.querySelector('[data-hero-toggle]');
   const interval = 6500;
   const fade = 1200;
   const unavailable = new Set();
@@ -11,7 +10,6 @@ for (const gallery of document.querySelectorAll('[data-hero-gallery]')) {
   let timer;
   let revision = 0;
   let transition;
-  let paused = false;
 
   async function preload(index) {
     if (unavailable.has(index)) return false;
@@ -32,12 +30,7 @@ for (const gallery of document.querySelectorAll('[data-hero-gallery]')) {
   function schedule() {
     clearTimeout(timer);
     const active = ++revision;
-    if (toggle) {
-      toggle.hidden = motion.matches;
-      toggle.textContent = paused ? 'Продолжить показ' : 'Приостановить фото';
-    }
-    gallery.classList.toggle('is-paused', paused || motion.matches);
-    if (paused || motion.matches || document.hidden) {
+    if (motion.matches || document.hidden) {
       transition?.cancel();
       return;
     }
@@ -84,9 +77,5 @@ for (const gallery of document.querySelectorAll('[data-hero-gallery]')) {
 
   motion.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
-  toggle?.addEventListener('click', () => {
-    paused = !paused;
-    schedule();
-  });
   schedule();
 }
