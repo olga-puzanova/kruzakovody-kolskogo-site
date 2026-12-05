@@ -1,4 +1,6 @@
 {
+  const polarTour = 'Код Заполярья';
+  const weekendTour = 'Выходные с крузаководами';
   document.body.insertAdjacentHTML('beforeend', `
   <dialog class="booking-dialog" id="booking" aria-labelledby="booking-title">
     <form class="booking-form">
@@ -7,7 +9,10 @@
         <button class="dialog-close" type="button" data-close aria-label="Закрыть окно">×</button>
       </div>
       <div class="booking-fields">
-        <label>Тур<input name="tour" value="Код Заполярья" maxlength="80" required></label>
+        <label>Тур<select name="tour" required>
+          <option value="${polarTour}">Код Заполярья</option>
+          <option value="${weekendTour}">Выходные с крузаководами</option>
+        </select></label>
         <label>Дата выезда<select name="date" required>
           <option value="" disabled>Выберите дату</option>
           <option value="2027-01-28">28–31 января 2027</option>
@@ -59,6 +64,8 @@
   const fields = form.elements;
   const ages = form.querySelector('[data-child-ages]');
   const otherDate = form.querySelector('[data-other-date]');
+  const fixedDates = [...fields.date.options].filter(option => option.value && option.value !== 'other');
+  const otherDateOption = fields.date.querySelector('[value="other"]');
   const message = review.querySelector('[data-booking-message]');
   const telegramDraft = review.querySelector('[data-telegram-draft]');
   const status = review.querySelector('[data-booking-status]');
@@ -107,11 +114,24 @@
     fields.otherDate.disabled = otherDate.hidden;
   }
 
+  function updateTour() {
+    const isWeekend = fields.tour.value === weekendTour;
+    for (const option of fixedDates) {
+      option.hidden = isWeekend;
+      option.disabled = isWeekend;
+    }
+    otherDateOption.textContent = isWeekend ? 'Уточнить даты у Виктории' : 'Хочу обсудить другую дату';
+    if (isWeekend) fields.date.value = 'other';
+    updateDate();
+  }
+
   for (const link of document.querySelectorAll('[data-booking]')) {
     link.addEventListener('click', event => {
       if (typeof booking.showModal !== 'function') return;
       event.preventDefault();
       trigger = link;
+      fields.tour.value = document.body.classList.contains('tour-page--weekend') ? weekendTour : polarTour;
+      updateTour();
       fields.date.value = link.dataset.booking;
       updateDate();
       updateChildren();
@@ -121,6 +141,10 @@
     });
   }
 
+  fields.tour.addEventListener('change', () => {
+    fields.date.value = '';
+    updateTour();
+  });
   fields.date.addEventListener('change', updateDate);
   fields.children.addEventListener('input', updateChildren);
   fields.children.addEventListener('input', () => fields.children.setCustomValidity(''));
@@ -132,7 +156,7 @@
     const adults = Number(fields.adults.value);
     const children = Number(fields.children.value);
     if (adults + children > 12) {
-      fields.children.setCustomValidity('Всего может быть до 12 гостей. Для большей группы свяжитесь напрямую.');
+      fields.children.setCustomValidity('В форме можно указать до 12 гостей. Для большей группы свяжитесь с Викторией напрямую.');
       fields.children.reportValidity();
       return;
     }
@@ -146,7 +170,7 @@
     const ageList = [...ages.querySelectorAll('input')].map(field => field.value);
     const date = otherDate.hidden
       ? fields.date.selectedOptions[0].textContent
-      : fields.otherDate.value.trim() || 'Хочу обсудить другую дату';
+      : fields.otherDate.value.trim() || otherDateOption.textContent;
     const notes = fields.notes.value.trim();
     pending = {
       tour: fields.tour.value.trim(), date: fields.date.value, otherDate: fields.otherDate.value.trim(),
@@ -198,7 +222,7 @@
         pending = null;
         form.reset();
         updateChildren();
-        updateDate();
+        updateTour();
         review.close();
         confirmed.showModal();
         return;
