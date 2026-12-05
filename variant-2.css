@@ -158,3 +158,19 @@
   .photo-home .stories .gallery figure:last-child:nth-child(even) { grid-column: 1 / -1; }
   .photo-home .stories .gallery figure:last-child:nth-child(even) img { aspect-ratio: 16 / 9; }
 }
+
+
+.home-faq { border-top: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-home .home-hero-image:is(.is-current, .is-entering) {
+    animation: home-photo-zoom 8s linear both;
+  }
+  .photo-tour-link img { transition: transform .42s ease; }
+  .photo-tour-link:is(:hover, :focus-visible) img { transform: scale(1.035); }
+}
+
+@keyframes home-photo-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); }
+}

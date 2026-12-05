@@ -183,3 +183,6 @@
 @media (max-width: 540px) {
   .site-footer-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.program-booking { margin-top: 1.25rem; }
+.weekend-facts { margin-inline: auto; padding-block: 1.35rem; }
